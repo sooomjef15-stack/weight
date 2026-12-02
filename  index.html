@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Weight Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--side:#f1f8fc;--panel:#f5f9fc;--ink:#243a52;--mute:#7f92a6;--sky:#5aaecf;--sky-d:#3f93b8;--c1:#e6f4fa;--c2:#eaf7f4;--c3:#eef3fb;--c4:#f1f4f8;--chip:#eef4f8;--line:#d4e4ee;--frame:#2f4a6a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10202e;--side:#0d1a26;--panel:#13283a;--ink:#e6f1f8;--mute:#8aa3b8;--sky:#6cc0e0;--sky-d:#8fd0ea;--c1:#17364b;--c2:#173a3f;--c3:#1b3150;--c4:#1a2f42;--chip:#1a3347;--line:#254760;--frame:#6cc0e0}}
+:root[data-theme="dark"]{--bg:#10202e;--side:#0d1a26;--panel:#13283a;--ink:#e6f1f8;--mute:#8aa3b8;--sky:#6cc0e0;--sky-d:#8fd0ea;--c1:#17364b;--c2:#173a3f;--c3:#1b3150;--c4:#1a2f42;--chip:#1a3347;--line:#254760;--frame:#6cc0e0}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.frame{max-width:1100px;margin:12px auto;border:2px solid var(--frame);border-radius:26px;overflow:hidden;display:grid;grid-template-columns:68px 1fr 300px;background:var(--bg)}
+nav{background:var(--side);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0}
+nav .logo{font:600 24px Fraunces,Georgia,serif;color:var(--sky);margin-bottom:16px}
+nav a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;text-decoration:none;opacity:.75}
+nav a:hover,nav a:focus-visible{background:var(--c1);opacity:1;outline:none}
+main{padding:28px 28px 32px}
+h1{font:600 44px/1.05 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.row{display:flex;align-items:center;gap:18px;margin:22px 0 26px;flex-wrap:wrap}
+.row b{font:600 16px Fraunces,Georgia,serif}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.day{flex:none;width:44px;height:62px;border-radius:22px;background:var(--chip);border:0;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative}
+.day b{font:600 15px Fraunces,Georgia,serif}.day small{font-size:11px;color:var(--mute)}
+.day[aria-pressed="true"]{background:var(--sky);color:#fff}.day[aria-pressed="true"] small{color:#fff}
+.day.has::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;border-radius:5px;background:var(--sky-d)}
+.day[aria-pressed="true"].has::after{background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border-radius:22px;padding:18px;min-height:150px;position:relative}
+.wide{grid-column:1/-1}
+.card h2{font:500 15px Fraunces,Georgia,serif}.card p{font-size:12px;color:var(--mute)}
+.card label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+input{width:70px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 6px;font:inherit}
+input:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.ring{position:absolute;right:16px;top:14px;width:96px;height:96px}
+.ring text{font:600 15px Fraunces,Georgia,serif;fill:var(--ink)}.ring .u{font:400 10px Inter,sans-serif;fill:var(--mute)}
+.bar{height:8px;border-radius:8px;background:var(--line);margin-top:14px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--sky);border-radius:8px;transition:width .4s}
+.big{position:absolute;right:18px;top:16px;text-align:right;font:500 26px Fraunces,Georgia,serif}.big small{display:block;font:400 11px Inter,sans-serif;color:var(--mute)}
+.chart{width:100%;height:170px;margin-top:8px}
+.chart text{font:400 10px Inter,sans-serif;fill:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+button.s{border:0;background:var(--sky);color:#fff;border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer}
+aside{background:var(--panel);padding:22px 20px}
+aside h3{font:500 17px Fraunces,Georgia,serif;text-align:center;margin-bottom:14px}
+.form{background:var(--bg);border-radius:18px;padding:14px;display:grid;gap:8px}
+.form input{width:100%}
+aside h4{font:500 13px Fraunces,Georgia,serif;margin:22px 0 10px}
+.list{list-style:none;padding:0;display:grid;gap:8px;max-height:380px;overflow-y:auto}
+.list li{display:flex;gap:10px;align-items:center;font-size:12px;background:var(--bg);border-radius:12px;padding:8px 10px}
+.list b{font:500 15px Fraunces,Georgia,serif;margin-left:auto}
+.list small{color:var(--mute);display:block}
+.list button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px}
+.empty{color:var(--mute);font-size:12px;padding:6px 0;background:none!important}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.links a{background:var(--chip);color:var(--ink);text-decoration:none;border-radius:14px;padding:6px 12px;font-size:12px}
+@media (max-width:860px){.frame{grid-template-columns:1fr;margin:0;border-radius:0;border-width:0}nav{flex-direction:row;justify-content:space-around;padding:8px;order:3;position:sticky;bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}nav .logo{display:none}h1{font-size:36px}main{padding:22px 16px}aside{order:2}}
+@media (max-width:860px){nav{display:none}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="frame">
+<nav aria-label="Sections">
+<div class="logo">W</div>
+</nav>
+<main>
+<h1>Hello,<br>your weight 👋</h1>
+<div class="row"><b>Log today?</b><div class="days" id="days"></div></div>
+<div class="grid">
+<section class="card" style="background:var(--c1)"><h2>Current weight</h2><p>Latest entry</p>
+<svg class="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="r1" cx="46" cy="46" r="38" fill="none" stroke="var(--sky)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 46 46)" stroke-dasharray="238.8" stroke-dashoffset="238.8"/><text x="46" y="45" text-anchor="middle" id="t1">–</text><text class="u" x="46" y="59" text-anchor="middle">kg</text></svg>
+<div class="bar"><i id="b1"></i></div><p class="note" id="pn">Set a start and goal to see progress.</p></section>
+<section class="card" style="background:var(--c2)"><h2>My targets</h2>
+<label>Start <input id="st" type="number" min="0" step="any" aria-label="Start weight kg"> kg</label>
+<label>Goal <input id="go" type="number" min="0" step="any" aria-label="Goal weight kg"> kg</label>
+<label>Height <input id="ht" type="number" min="0" step="any" aria-label="Height cm"> cm</label></section>
+<section class="card" style="background:var(--c3)"><h2>Total change</h2><div class="big"><span id="ch">–</span> kg<small>since start</small></div><p style="margin-top:56px" id="chn">Add two entries to see change.</p></section>
+<section class="card" style="background:var(--c4)"><h2>BMI</h2><div class="big"><span id="bmi">–</span><small id="bmil">needs height</small></div><p style="margin-top:56px">Based on your latest weight.</p></section>
+<section class="card wide" style="background:var(--c1)"><h2>Trend</h2><svg class="chart" id="chart" viewBox="0 0 400 170" preserveAspectRatio="none"></svg></section>
+</div>
+</main>
+<aside>
+<h3>Weight log</h3>
+<div class="form">
+<input id="wd" type="date" aria-label="Date">
+<input id="wv" type="number" min="0" step="any" placeholder="Weight (kg)" aria-label="Weight kg">
+<button class="s" id="add">Save weight</button>
+</div>
+<h4>History</h4>
+<ul class="list" id="rec"></ul>
+<h4>Backup</h4>
+<p class="note" id="stn"></p>
+<div class="form"><button class="s" id="bk">Copy backup code</button><input id="rs" placeholder="Paste backup code" aria-label="Backup code"><button class="s" id="rb">Restore</button></div>
+
+</aside>
+</div>
+<script>
+var K="mws-v1",S={e:[],st:0,go:0,ht:0};
+try{var raw=localStorage.getItem(K);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(x){}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(x){}}
+function $(i){return document.getElementById(i)}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+var sel=iso(new Date()),names=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function sorted(){return S.e.slice().sort(function(a,b){return a.d<b.d?-1:1})}
+function days(){var d=$("days");d.innerHTML="";var t=new Date();for(var i=6;i>=0;i--){var x=new Date(t);x.setDate(t.getDate()-i);var k=iso(x),b=document.createElement("button");b.className="day"+(S.e.some(function(e){return e.d===k})?" has":"");b.setAttribute("aria-pressed",k===sel);b.innerHTML="<b>"+x.getDate()+"</b><small>"+names[x.getDay()]+"</small>";b.onclick=function(k){return function(){sel=k;$("wd").value=k;days()}}(k);d.appendChild(b)}}
+function chart(){var s=sorted(),c=$("chart");c.innerHTML="";if(s.length<2){c.innerHTML='<text x="200" y="88" text-anchor="middle">Add at least two entries to see your trend</text>';return}
+var ws=s.map(function(e){return e.w}),lo=Math.min.apply(null,ws.concat(S.go>0?[S.go]:[])),hi=Math.max.apply(null,ws.concat(S.go>0?[S.go]:[]));if(hi===lo){hi+=1;lo-=1}
+var X=function(i){return 30+i*(350/(s.length-1))},Y=function(v){return 140-(v-lo)/(hi-lo)*110},p="",h="";
+s.forEach(function(e,i){p+=(i?"L":"M")+X(i)+" "+Y(e.w)+" ";h+='<circle cx="'+X(i)+'" cy="'+Y(e.w)+'" r="3.5" fill="var(--sky)"><title>'+e.d+": "+e.w+' kg</title></circle>'});
+var g=S.go>0?'<line x1="30" x2="380" y1="'+Y(S.go)+'" y2="'+Y(S.go)+'" stroke="var(--sky-d)" stroke-dasharray="4 4"/><text x="382" y="'+(Y(S.go)+3)+'" text-anchor="end" dy="-6">goal</text>':"";
+c.innerHTML=g+'<path d="'+p+'" fill="none" stroke="var(--sky)" stroke-width="2.5" stroke-linejoin="round"/>'+h+'<text x="4" y="34">'+hi.toFixed(1)+'</text><text x="4" y="144">'+lo.toFixed(1)+'</text><text x="30" y="163">'+s[0].d.slice(5)+'</text><text x="380" y="163" text-anchor="end">'+s[s.length-1].d.slice(5)+'</text>'}
+function render(){
+var s=sorted(),cur=s.length?s[s.length-1].w:null,st=S.st>0?S.st:(s.length?s[0].w:0);
+$("st").value=S.st||"";$("go").value=S.go||"";$("ht").value=S.ht||"";
+$("t1").textContent=cur===null?"–":cur;
+var p=0;if(cur!==null&&S.go>0&&st!==S.go){p=Math.max(0,Math.min(1,(st-cur)/(st-S.go)))}
+$("r1").setAttribute("stroke-dashoffset",238.8*(1-p));$("b1").style.width=p*100+"%";
+$("pn").textContent=(cur!==null&&S.go>0)?Math.round(p*100)+"% of the way to "+S.go+" kg":"Set a goal and add an entry to see progress.";
+if(cur!==null&&s.length>1){var d=cur-st;$("ch").textContent=(d>0?"+":"")+d.toFixed(1);$("chn").textContent=d<0?"Down from "+st+" kg":d>0?"Up from "+st+" kg":"No change yet"}else{$("ch").textContent="–";$("chn").textContent="Add two entries to see change."}
+if(cur!==null&&S.ht>0){var m=S.ht/100,b=cur/(m*m);$("bmi").textContent=b.toFixed(1);$("bmil").textContent=b<18.5?"under range":b<25?"in range":b<30?"over range":"well over range"}else{$("bmi").textContent="–";$("bmil").textContent="needs height"}
+var r=$("rec");r.innerHTML="";if(!s.length)r.innerHTML='<li class="empty">No entries yet. Save your first weight above.</li>';
+s.slice().reverse().forEach(function(e){var li=document.createElement("li");li.innerHTML="<span><span></span><small></small></span><b></b><button aria-label='Delete entry'>×</button>";li.querySelector("span span").textContent=e.d;li.querySelector("small").textContent="weigh-in";li.querySelector("b").textContent=e.w+" kg";li.querySelector("button").onclick=function(){S.e=S.e.filter(function(x){return x!==e&&x.d!==e.d||x.w!==e.w});save();render()};r.appendChild(li)});
+days();chart()}
+["st","go","ht"].forEach(function(id){$(id).oninput=function(){S[id]=parseFloat(this.value)||0;save();render()}});
+$("add").onclick=function(){var v=parseFloat($("wv").value),d=$("wd").value||sel;if(v>0){S.e=S.e.filter(function(e){return e.d!==d});S.e.push({d:d,w:v});$("wv").value="";save();render()}};
+var OK=true;try{localStorage.setItem("mws-t","1");localStorage.removeItem("mws-t")}catch(x){OK=false}
+$("stn").textContent=OK?"Saved on this device. If the link opens inside another app, open it in Safari so your entries stay.":"This view cannot save your entries. Open the link in Safari, or copy a backup code and keep it.";
+$("bk").onclick=function(){var c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));var f=$("rs");f.value=c;f.select();try{navigator.clipboard.writeText(c)}catch(x){}$("stn").textContent="Backup code copied. Keep it somewhere safe, and paste it here to restore."};
+$("rb").onclick=function(){try{var o=JSON.parse(decodeURIComponent(escape(atob($("rs").value.trim()))));if(o&&Array.isArray(o.e)){S=Object.assign(S,o);save();render();$("rs").value="";$("stn").textContent="Restored."}else throw 0}catch(x){$("stn").textContent="That code is not valid."}};
+$("wd").value=sel;render();
+</script>
+</body>
+</html>
